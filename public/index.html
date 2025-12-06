@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Digital Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PayPal SDK (Replace CLIENT_ID with yours) -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🛍️ MM Store</div>
+        <div id="authBtnArea">
+            <button onclick="signIn()" class="btn-login">Login with Google</button>
+        </div>
+        <div id="userProfile" style="display: none;">
+            <img id="userPhoto" src="" alt="User">
+            <span id="userName">User</span>
+            <i onclick="logout()" class="fas fa-sign-out-alt logout-icon" title="Logout"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Premium Digital Apps</h1>
+        <p>မြန်မာများအတွက် အကောင်းဆုံး အက်ပ်များကို တစ်နေရာတည်းတွင် ဝယ်ယူရရှိနိုင်ပါသည်။</p>
+    </header>
+
+    <!-- Products Grid -->
+    <div class="container">
+        <div id="productGrid" class="grid">
+            <!-- Products will be injected here by JS -->
+            <div class="loading">Loading Products...</div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-box">
+            <span onclick="closeModal()" class="close">&times;</span>
+            <h3>Checkout</h3>
+            <div id="checkoutItem">
+                <!-- Selected Item Info -->
+            </div>
+            <div id="paypal-button-container"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MM Digital Store. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
